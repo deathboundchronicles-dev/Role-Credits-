@@ -1,0 +1,136 @@
+name: Apply dropdown patch 0.2.6.3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dropdown-patch-0263.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.25.0'
+      - name: Patch shared dropdown renderer and version
+        shell: bash
+        run: |
+          python3 - +'PY'
+          from pathlib import Path
+          p=Path('app/stable-ui.js')
+          s=p.read_text()
+          v=Path('release/VERSION')
+          assert v.read_text().strip()=='0.2.6.2'
+          marker='  root.rcPatchHTML = function (element, markup) {'
+          assert s.count(marker)==1 and 'RC_DROPDOWN_0263' not in s
+          helper=r'''
+            // RC_DROPDOWN_0263: presentation-only ordering, shared by all workspaces.
+            const collator = new Intl.Collator("en-US", {sensitivity:"base",numeric:true});
+            const label = n => (n.label || n.textContent.trim() || n.value || "").trim();
+            const pinned = (n,dl) => n.tagName==="OPTION" && !dl &&
+              (n.value==="" || n.value==="__custom__" ||
+               (n.value==="review" && /^Choose how/i.test(label(n))) ||
+               /^[＋+]\s*Custom\b/i.test(label(n)));
+            function sortChildren(parent,dl) {
+              const a=[...parent.children];
+              for(let i=0;i&lt;a.length;){
+                const n=a[i];
+                if(!["OPTION","OPTGROUP"].includes(n.tagName)||pinned(n,dl)){i++;continue;}
+                let end=i+1;
+                while(end&lt;a.length && a[end].tagName===n.tagName && !pinned(a[end],dl))end++;
+                a.splice(i,end-i,...a.slice(i,end).sort((x,y)=>collator.compare(label(x),label(y))));
+                i=end;
+              }
+              let changed=false;
+              a.forEach((n,i)=>{if(parent.children[i]!==n){parent.insertBefore(n,parent.children[i]||null);changed=true;}});
+              return changed;
+            }
+            function sortDropdown(s,prepare=false){
+              const dl=s.tagName==="DATALIST", opts=dl?[]:[...s.options];
+              let chosen=opts.filter(o=&gt;o.selected);
+              if(prepare&&!dl&&!s.multiple&&s.size&lt;=1&&!chosen.length){
+                const first=opts.find(o=&gt;!o.disabled&&!o.closest("optgroup")?.disabled);
+                if(first)chosen=[first];
+              }
+              let changed=false;
+              for(const g of s.querySelectorAll("optgroup"))changed=sortChildren(g,dl)||changed;
+              changed=sortChildren(s,dl)||changed;
+              if(!changed||dl)return;
+              if(prepare&&!s.multiple&&chosen.length===1&&!opts.some(o=&gt;o.defaultSelected))chosen[0].defaultSelected=true;
+              if(s.multiple)opts.forEach(o=&gt;o.selected=chosen.includes(o));
+              else if(chosen.length)chosen[0].selected=true;
+              else s.selectedIndex=-1;
+            }
+            function sortDropdowns(scope,prepare=false){
+              if(scope.matches?.("select,datalist"))sortDropdown(scope,prepare);
+              for(const s of scope.querySelectorAll?.("select,datalist")||[])sortDropdown(s,prepare);
+            }
+            const observer=new MutationObserver(records=&gt;{
+              const pending=new Set();
+              for(const r of records){
+                const target=r.target.nodeType===1?r.target:r.target.parentElement;
+                const owner=target?.closest("select,datalist");
+                if(owner)pending.add(owner);
+                for(const n of r.addedNodes){
+                  if(n.nodeType!==1)continue;
+                  if(n.matches("select,datalist"))pending.add(n);
+                  for(const s of n.querySelectorAll("select,datalist"))pending.add(s);
+                }
+              }
+              for(const s of pending)if(s.isConnected)sortDropdown(s);
+            });
+            sortDropdowns(document);
+            observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["label","value"]});
+          '''
+          s=s.replace(marker,helper+'\n'+marker)
+          anchor='      template.innerHTML = markup;\n      patchChildren'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'      template.innerHTML = markup;\n      sortDropdowns(template.content, true);\n      patchChildren')
+          p.write_text(s)
+          for file,old,new in [('main.go','var appVersion = "0.2.6.2"','var appVersion = "0.2.6.3"'),('app/homebrew.js','appVersion: options.appVersion || "0.2.6.2"','appVersion: options.appVersion || "0.2.6.3"')]:
+              p=Path(file); s=p.read_text(); assert s.count(old)==1; p.write_text(s.replace(old,new))
+          v.write_text('0.2.6.3\n')
+          p=Path('tests/team-browser.cjs'); s=p.read_text()
+          anchor='   const setup=await page.evaluate((=&gt;{'
+          assert s.count(anchor)==1
+          test=r'''
+             const order=await page.evaluate(async(=&gt;{
+               const host=document.createElement('div');document.body.append(host);
+ const markup='&lt;select&gt;&lt;option value=""&gt;Choose…&lt;/option&gt;&lt;option value="z" selected&gt;zebra&lt;/option&gt;&lt;option value="a"&gt;Apple&lt;/option&gt;&lt;option value="__custom__"&gt;＋ Custom…&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;option&gt;d20&lt;/option&gt;&lt;option&gt;d4&lt;/option&gt;&lt;option&gt;d12&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;optgroup label="Spiritual"&gt;&lt;option&gt;Zest&lt;/option&gt;&lt;option&gt;Empathy&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label="Mental"&gt;&lt;option&gt;Technology&lt;/option&gt;&lt;option&gt;Academics&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;';
+               rcPatchHTML(host,markup);
+               const [plain,dice,grouped]=host.querySelectorAll('select');
+               const labels=s=&gt;[...s.options].map(o=&gt;o.textContent);
+               const result={plain:labels(plain),chosen:plain.value,dice:labels(dice),diceChosen:dice.value,groups:[...grouped.children].map(o=&gt;o.label),grouped:labels(grouped),groupChosen:grouped.value};
+               rcPatchHTML(host,markup);
+               result.stable=host.querySelector('select')===plain&amp;&amp;plain.value==='z';
+               const dynamic=document.createElement('select');host.append(dynamic);
+               dynamic.innerHTML='&lt;option value=""&gt;Choose…&lt;/option&gt;&lt;option value="z"&gt;Zulu&lt;/option&gt;&lt;option value="a"&gt;alpha&lt;/option&gt;';
+               dynamic.value='z';await new Promise(resolve=&gt;setTimeout(resolve,0));
+               result.dynamic=labels(dynamic);result.dynamicChosen=dynamic.value;host.remove();return result;
+             });
+             assert.deepEqual(order,{plain:['Choose…','Apple','zebra','＋ Custom…'],chosen:'z',dice:['d4','d12','d20'],diceChosen:'d20',groups:['Mental','Spiritual'],grouped:['Academics','Technology','Empathy','Zest'],groupChosen:'Zest',stable:true,dynamic:['Choose…','alpha','Zulu'],dynamicChosen:'z'});
+          '''
+          s=s.replace(anchor,test+anchor)
+          p.write_text(s)
+          PY
+          node scripts/sync-app.mjs
+          node --check app/stable-ui.js
+          node --check tests/team-browser.cjs
+          node scripts/sync-app.mjs --check
+          python3 release/check_release.py 0.2.6.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:browser
+      - name: Commit validated patch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/stable-ui.js app/homebrew.js main.go release/VERSION tests/team-browser.cjs index.html Role_Credits_Studio_Standalone.html android/app/src/main/assets/index.html
+          git commit -m 'Alphabetize dropdowns across Role Credits; release v0.2.6.3'
+          git push origin HEAD:main
