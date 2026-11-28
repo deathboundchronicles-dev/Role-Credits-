@@ -101,7 +101,7 @@ jobs:
           test=r'''
              const order=await page.evaluate(async(=&gt;{
                const host=document.createElement('div');document.body.append(host);
- const markup='&lt;select&gt;&lt;option value=""&gt;Choose…&lt;/option&gt;&lt;option value="z" selected&gt;zebra&lt;/option&gt;&lt;option value="a"&gt;Apple&lt;/option&gt;&lt;option value="__custom__"&gt;＋ Custom…&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;option&gt;d20&lt;/option&gt;&lt;option&gt;d4&lt;/option&gt;&lt;option&gt;d12&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;optgroup label="Spiritual"&gt;&lt;option&gt;Zest&lt;/option&gt;&lt;option&gt;Empathy&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label="Mental"&gt;&lt;option&gt;Technology&lt;/option&gt;&lt;option&gt;Academics&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;';
+               const markup='&lt;select&gt;&lt;option value=""&gt;Choose…&lt;/option&gt;&lt;option value="z" selected&gt;zebra&lt;/option&gt;&lt;option value="a"&gt;Apple&lt;/option&gt;&lt;option value="__custom__"&gt;＋ Custom…&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;option&gt;d20&lt;/option&gt;&lt;option&gt;d4&lt;/option&gt;&lt;option&gt;d12&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;optgroup label="Spiritual"&gt;&lt;option&gt;Zest&lt;/option&gt;&lt;option&gt;Empathy&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label="Mental"&gt;&lt;option&gt;Technology&lt;/option&gt;&lt;option&gt;Academics&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;';
                rcPatchHTML(host,markup);
                const [plain,dice,grouped]=host.querySelectorAll('select');
                const labels=s=&gt;[...s.options].map(o=&gt;o.textContent);
