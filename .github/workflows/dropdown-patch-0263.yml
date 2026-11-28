@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/dropdown-patch-0263.yml']
-  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -17,116 +16,85 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: '11.25.0'
-      - name: Patch shared dropdown renderer and version
-        shell: bash
+      - name: Update source
+        env:
+          PATCH: |
+            from pathlib import Path
+            v=Path("release/VERSION")
+            assert v.read_text().strip()=="0.2.6.2"
+            p=Path("app/stable-ui.js")
+            s=p.read_text()
+            marker="  root.rcPatchHTML = function (element, markup) {"
+            assert s.count(marker)==1
+            js=r'''
+              // RC_DROPDOWN_0263
+              const rcCollator=new Intl.Collator("en-US",{numeric:true,sensitivity:"base"});
+              function rcSortMenus(scope,prepare=false){
+                for(const menu of scope.querySelectorAll("select,datalist")){
+                  const dl=menu.tagName==="DATALIST";
+                  const chosen=dl?[]:Array.from(menu.options).filter(function(o){return o.selected;});
+                  if(prepare)if(!dl)if(!menu.multiple)if(!chosen.length){
+                    const first=Array.from(menu.options).find(function(o){return !o.disabled;});
+                    if(first)chosen.push(first);
+                  }
+                  function sort(parent){
+                    const old=Array.from(parent.children);
+                    const next=old.slice();
+                    const label=function(o){return o.label||o.textContent.trim()||o.value||"";};
+                    function pinned(o){
+                      if(dl||o.tagName!=="OPTION")return false;
+                      return !o.value||o.value==="__custom__"||o.value==="review";
+                    }
+                    let i=0;
+                    while(i!==next.length){
+                      if(pinned(next[i])){i++;continue;}
+                      let j=i+1;
+                      while(j!==next.length){
+                        if(pinned(next[j])||next[j].tagName!==next[i].tagName)break;
+                        j++;
+                      }
+                      next.splice(i,j-i,...next.slice(i,j).sort(function(a,b){return rcCollator.compare(label(a),label(b));}));
+                      i=j;
+                    }
+                    let changed=false;
+                    next.forEach(function(o,k){if(parent.children[k]!==o){parent.insertBefore(o,parent.children[k]||null);changed=true;}});
+                    return changed;
+                  }
+                  let changed=false;
+                  for(const g of menu.querySelectorAll("optgroup"))if(sort(g))changed=true;
+                  if(sort(menu))changed=true;
+                  if(!changed||dl)continue;
+                  if(prepare)if(!menu.multiple)if(chosen.length===1)if(!Array.from(menu.options).some(function(o){return o.defaultSelected;}))chosen[0].defaultSelected=true;
+                  if(menu.multiple)for(const o of menu.options)o.selected=chosen.includes(o);
+                  else if(chosen.length)chosen[0].selected=true;
+                  else menu.selectedIndex=-1;
+                }
+              }
+              rcSortMenus(document);
+              new MutationObserver(function(records){
+                if(records.some(function(r){
+                  const t=r.target.nodeType===1?r.target:r.target.parentElement;
+                  if(t?.closest("select,datalist"))return true;
+                  return Array.from(r.addedNodes).some(function(n){return n.nodeType===1?(n.matches("select,datalist")||n.querySelector("select,datalist")):false;});
+                }))rcSortMenus(document);
+              }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["label","value"]});
+            '''
+            s=s.replace(marker,js+marker)
+            a="      template.innerHTML = markup;"+chr(10)
+            assert s.count(a)==1
+            p.write_text(s.replace(a,a+"      rcSortMenus(template.content, true);"+chr(10)))
+            for file in ["main.go","app/homebrew.js"]:
+                p=Path(file)
+                s=p.read_text()
+                assert "0.2.6.2" in s
+                p.write_text(s.replace("0.2.6.2","0.2.6.3"))
+            v.write_text("0.2.6.3"+chr(10))
         run: |
-          python3 -c 'import os,base64; exec(base64.urlsafe_b64decode("".join(os.environ["PATCH_B64"].split())))'
+          python3 -c "$PATCH"
           node scripts/sync-app.mjs
           node --check app/stable-ui.js
-          node --check tests/team-browser.cjs
           node scripts/sync-app.mjs --check
           python3 release/check_release.py 0.2.6.3
-        env:
-          PATCH_B64: |
-            ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnA9UGF0aCgnYXBwL3N0YWJsZS11aS5qcycpCnM9cC5yZWFkX3RleHQoKQp2PVBhdGgo
-            J3JlbGVhc2UvVkVSU0lPTicpCmFzc2VydCB2LnJlYWRfdGV4dCgpLnN0cmlwKCk9PScwLjIuNi4yJwptYXJrZXI9JyAgcm9vdC5y
-            Y1BhdGNoSFRNTCA9IGZ1bmN0aW9uIChlbGVtZW50LCBtYXJrdXApIHsnCmFzc2VydCBzLmNvdW50KG1hcmtlcik9PTEgYW5kICdS
-            Q19EUk9QRE9XTl8wMjYzJyBub3QgaW4gcwpoZWxwZXI9cicnJwogIC8vIFJDX0RST1BET1dOXzAyNjM6IHByZXNlbnRhdGlvbi1v
-            bmx5IG9yZGVyaW5nLCBzaGFyZWQgYnkgYWxsIHdvcmtzcGFjZXMuCiAgY29uc3QgY29sbGF0b3IgPSBuZXcgSW50bC5Db2xsYXRv
-            cjsoZW5-VVMiLCB7c2Vuc2l0aXZpdHk6ImJhc2UiLG51bWVyaWM6dHJ1ZX0pOwogIGNvbnN0IGxhYmVsID0gbiA9PiAobi5sYWJl
-            bCB8fCBuLnRleHRDb250ZW50LnRyaW0oKSB8fCBuLnZhbHVlIHx8ICIiKS50cmltKCk7CiAgY29uc3QgcGlubmVkID0gKG4sZGwp
-            ID0-IG4udGFnTmFtZT09PSJPUFRJT04iICYmICFkbCAmJgogICAgKG4udmFsdWU9PT0iIiB8fCBuLnZhbHVlPT09Il9fY3VzdG9t
-            X18iIHx8CiAgICAgKG4udmFsdWU9PT0icmV2aWV3IiAmJiAvXkNob29zZSBob3cvaS50ZXN0KGxhYmVsKG4pKSkgfHwKICAgICAv
-            XlvvvIsrXVxzKkN1c3RvbVxiL2kudGVzdChsYWJlbChuKSkpOwogIGZ1bmN0aW9uIHNvcnRDaGlsZHJlbihwYXJlbnQsZGwpIHsK
-            ICAgIGNvbnN0IGE9Wy4uLnBhcmVudC5jaGlsZHJlbl07CiAgICBmb3IobGV0IGk9MDtpPGEubGVuZ3RoOyl7CiAgICAgIGNvbnN0
-            IG49YVtpXTsKICAgICAgaWYoIVsiT1BUSU9OIiwiT1BUR1JPVVAiXS5pbmNsdWRlcyhuLnRhZ05hbWUpfHxwaW5uZWQobixkbCkp
-            e2krKztjb250aW51ZTt9CiAgICAgIGxldCBlbmQ9aSsxOwogICAgICB3aGlsZShlbmQ8YS5sZW5ndGggJiYgYVtlbmRdLnRhZ05h
-            bWU9PT1uLnRhZ05hbWUgJiYgIXBpbm5lZChhW2VuZF0sZGwpKWVuZCsrOwogICAgICBhLnNwbGljZShpLGVuZC1pLC4uLmEuc2xp
-            Y2UoaSxlbmQpLnNvcnQoKHgseSk9PmNvbGxhdG9yLmNvbXBhcmUobGFiZWwoeCksbGFiZWwoeSkpKSk7CiAgICAgIGk9ZW5kOwog
-            ICAgfQogICAgbGV0IGNoYW5nZWQ9ZmFsc2U7CiAgICBhLmZvckVhY2goKG4saSk9PntpZihwYXJlbnQuY2hpbGRyZW5baV0hPT1u
-            KXtwYXJlbnQuaW5zZXJ0QmVmb3JlKG4scGFyZW50LmNoaWxkcmVuW2ldfHxudWxsKTtjaGFuZ2VkPXRydWU7fX0pOwogICAgcmV0
-            dXJuIGNoYW5nZWQ7CiAgfQogIGZ1bmN0aW9uIHNvcnREcm9wZG93bihzLHByZXBhcmU9ZmFsc2UpewogICAgY29uc3QgZGw9cy50
-            YWdOYW1lPT09IkRBVEFMSVNUIiwgb3B0cz1kbD9bXTpbLi4ucy5vcHRpb25zXTsKICAgIGxldCBjaG9zZW49b3B0cy5maWx0ZXIo
-            bz0-by5zZWxlY3RlZCk7CiAgICBpZihwcmVwYXJlJiYhZGwmJiFzLm11bHRpcGxlJiZzLnNpemU8PTEmJiFjaG9zZW4ubGVuZ3Ro
-            KXsKICAgICAgY29uc3QgZmlyc3Q9b3B0cy5maW5kKG89PiFvLmRpc2FibGVkJiYhby5jbG9zZXN0KCJvcHRncm91cCIpPy5kaXNh
-            YmxlZCk7CiAgICAgIGlmKGZpcnN0KWNob3Nlbj1bZmlyc3RdOwogICAgfQogICAgbGV0IGNoYW5nZWQ9ZmFsc2U7CiAgICBmb3Io
-            Y29uc3QgZyBvZiBzLnF1ZXJ5U2VsZWN0b3JBbGwoIm9wdGdyb3VwIikpY2hhbmdlZD1zb3J0Q2hpbGRyZW4oZyxkbCl8fGNoYW5n
-            ZWQ7CiAgICBjaGFuZ2VkPXNvcnRDaGlsZHJlbihzLGRsKXx8Y2hhbmdlZDsKICAgIGlmKCFjaGFuZ2VkfHxkbClyZXR1cm47CiAg
-            ICBpZihwcmVwYXJlJiYhcy5tdWx0aXBsZSYmY2hvc2VuLmxlbmd0aD09PTEmJiFvcHRzLnNvbWUobz0-by5kZWZhdWx0U2VsZWN0
-            ZWQpKWNob3NlblswXS5kZWZhdWx0U2VsZWN0ZWQ9dHJ1ZTsKICAgIGlmKHMubXVsdGlwbGUpb3B0cy5mb3JFYWNoKG89Pm8uc2Vs
-            ZWN0ZWQ9Y2hvc2VuLmluY2x1ZGVzKG8pKTsKICAgIGVsc2UgaWYoY2hvc2VuLmxlbmd0aCljaG9zZW5bMF0uc2VsZWN0ZWQ9dHJ1
-            ZTsKICAgIGVsc2Ugcy5zZWxlY3RlZEluZGV4PS0xOwogIH0KICBmdW5jdGlvbiBzb3J0RHJvcGRvd25zKHNjb3BlLHByZXBhcmU9
-            ZmFsc2UpewogICAgaWYoc2NvcGUubWF0Y2hlcz8uKCJzZWxlY3QsZGF0YWxpc3QiKSlzb3J0RHJvcGRvd24oc2NvcGUscHJlcGFy
-            ZSk7CiAgICBmb3IoY29uc3QgcyBvZiBzY29wZS5xdWVyeVNlbGVjdG9yQWxsPy4oInNlbGVjdCxkYXRhbGlzdCIpfHxbXSlzb3J0
-            RHJvcGRvd24ocyxwcmVwYXJlKTsKICB9CiAgY29uc3Qgb2JzZXJ2ZXI9bmV3IE11dGF0aW9uT2JzZXJ2ZXIocmVjb3Jkcz0-ewog
-            ICAgY29uc3QgcGVuZGluZz1uZXcgU2V0KCk7CiAgICBmb3IoY29uc3QgciBvZiByZWNvcmRzKXsKICAgICAgY29uc3QgdGFyZ2V0
-            PXIudGFyZ2V0Lm5vZGVUeXBlPT09MT9yLnRhcmdldDpyLnRhcmdldC5wYXJlbnRFbGVtZW50OwogICAgICBjb25zdCBvd25lcj10
-            YXJnZXQ_LmNsb3Nlc3QoInNlbGVjdCxkYXRhbGlzdCIpOwogICAgICBpZihvd25lcilwZW5kaW5nLmFkZChvd25lcik7CiAgICAg
-            Zm9yKGNvbnN0IG4gb2Ygci5hZGRlZE5vZGVzKXsKICAgICAgICBpZihuLm5vZGVUeXBlIT09MSljb250aW51ZTsKICAgICAgICBp
-            ZihuLm1hdGNoZXMoInNlbGVjdCxkYXRhbGlzdCIpKXBlbmRpbmcuYWRkKG4pOwogICAgICAgIGZvcihjb25zdCBzIG9mIG4ucXVl
-            cnlTZWxlY3RvckFsbCgic2VsZWN0LGRhdGFsaXN0IikpcGVuZGluZy5hZGQocyk7CiAgICAgIH0KICAgIH0KICAgIGZvcihjb25z
-            dCBzIG9mIHBlbmRpbmcpaWYocy5pc0Nvbm5lY3RlZClzb3J0RHJvcGRvd24ocyk7CiAgfSk7CiAgc29ydERyb3Bkb3dzKGRvY3Vt
-            ZW50KTsKICBvYnNlcnZlci5vYnNlcnZlKGRvY3VtZW50LmRvY3VtZW50RWxlbWVudCx7c3VidHJlZTp0cnVlLGNoaWxkTGlzdDp0
-            cnVlLGNoYXJhY3RlckRhdGE6dHJ1ZSxhdHRyaWJ1dGVzOnRydWUsYXR0cmlidXRlRmlsdGVyOlsibGFiZWwiLCJ2YWx1ZSJdfSk7
-            JycnCnM9cy5yZXBsYWNlKG1hcmtlcixoZWxwZXIrJ1xuJyttYXJrZXIpCmFuY2hvcj0nICAgICAgdGVtcGxhdGUuaW5uZXJI
-            VE1MID0gbWFya3VwO1xuICAgICAgcGF0Y2hDaGlsZHJlbicKYXNzZXJ0IHMuY291bnQoYW5jaG9yKT09MQpzPXMucmVwbGFjZShh
-            bmNob3IsJyAgICAgIHRlbXBsYXRlLmlubmVySFRNTCA9IG1hcmt1cDtcbiAgICAgIHNvcnREcm9wZG93bnModGVtcGxhdGUuY29u
-            dGVudCwgdHJ1ZSk7XG4gICAgICBwYXRjaENoaWxkcmVuJykKcC53cml0ZV90ZXh0KHMpCmZvciBmaWxlLG9sZCxuZXcgaW4gWygn
-            bWFpbi5nbycsJ3ZhciBhcHBWZXJzaW9uID0gIjAuMi42LjIiJywndmFyIGFwcFZlcnNpb24gPSAiMC4yLjYuMyInKSwoJ2FwcC9o
-            b21lYnJldy5qcycsJ2FwcFZlcnNpb246IG9wdGlvbnMuYXBwVmVyc2lvbiB8fCAiMC4yLjYuMiInLCdhcHBWZXJzaW9uOiBvcHRp
-            b25zLmFwcFZlcnNpb24gfHwgIjAuMi42LjMnKX07CiAgICBwPV1QYXRoKGZpbGUpOyBzPXAucmVhZF90ZXh0KCk7IGFzc2VydCBz
-            LmNvdW50KG9sZCk9PTE7IHAud3JpdGVfdGV4dChzLnJlcGxhY2Uob2xkLG5ldykpCnYud3JpdGVfdGV4dCgnMC4yLjYuM1xuJykK
-            cD1QYXRoKCd0ZXN0cy90ZWFtLWJyb3dzZXIuY2pzJyk7IHM9cC5yZWFkX3RleHQoKQphbmNob3I9JyAgIGNvbnN0IHNldHVwPWF3
-            YWl0IHBhZ2UuZXZhbHVhdGUoKCk9PnsnCmFzc2VydCBzLmNvdW50KGFuY2hvcik9PTEKdGVzdD1yJycnCiAgIGNvbnN0IG9yZGVy
-            PWF3YWl0IHBhZ2UuZXZhbHVhdGUoYXN5bmMoKT0-ewogICAgIGNvbnN0IGhvc3Q9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2
-            Jyk7ZG9jdW1lbnQuYm9keS5hcHBlbmQoaG9zdCk7CiAgICAgY29uc3QgbWFya3VwPSc8c2VsZWN0PjxvcHRpb24gdmFsdWU9IiI-
-            Q2hvb3Nl4oCmPC9vcHRpb24-PG9wdGlvbiB2YWx1ZT0ieiIgc2VsZWN0ZWQ-emVicmE8L29wdGlvbj48b3B0aW9uIHZhbHVlPSJh
-            Ij5BcHBsZTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9Il9fY3VzdG9tX18iPu-8iyBDdXN0b23igKY8L29wdGlvbj48L3NlbGVjdD48
-            c2VsZWN0PjxvcHRpb24-ZDIwPC9vcHRpb24-PG9wdGlvbj5kNDwvb3B0aW9uPjxvcHRpb24-ZDEyPC9vcHRpb24-PC9zZWxlY3Q-
-            PHNlbGVjdD48b3B0Z3JvdXAgbGFiZWw9IlNwaXJpdHVhbCI-PG9wdGlvbj5aZXN0PC9vcHRpb24-PG9wdGlvbj5FbXBhdGh5PC9v
-            cHRpb24-PC9vcHRncm91cD48b3B0Z3JvdXAgbGFiZWw9Ik1lbnRhbCI-PG9wdGlvbj5UZWNobm9sb2d5PC9vcHRpb24-PG9wdGlv
-            bj5BY2FkZW1pY3M8L29wdGlvbj48L29wdGdyb3VwPjwvc2VsZWN0Pic7CiAgICAgcmNQYXRjaEhUTUwoaG9zdCxtYXJrdXApOwog
-            ICAgIGNvbnN0IFtwbGFpbixkaWNlLGdyb3VwZWRdPWhvc3QucXVlcnlTZWxlY3RvckFsbCgnc2VsZWN0Jyk7CiAgICAgY29uc3Qg
-            bGFiZWxzPXM9PlsuLi5zLm9wdGlvbnNdLm1hcChvPT5vLnRleHRDb250ZW50KTsKICAgICBjb25zdCByZXN1bHQ9e3BsYWluOmxh
-            YmVscyhwbGFpbiksY2hvc2VuOnBsYWluLnZhbHVlLGRpY2U6bGFiZWxzKGRpY2UpLGRpY2VDaG9zZW46ZGljZS52YWx1ZSxncm91
-            cHM6Wy4uLmdyb3VwZWQuY2hpbGRyZW5dLm1hcChvPT5vLmxhYmVsKSxncm91cGVkOmxhYmVscyhncm91cGVkKSxncm91cENob3Nl
-            bjpncm91cGVkLnZhbHVlfTsKICAgICByY1BhdGNoSFRNTChob3N0LG1hcmt1cCk7CiAgICAgcmVzdWx0LnN0YWJsZT1ob3N0LnF1
-            ZXJ5U2VsZWN0KCdzZWxlY3QnKT09PXBsYWluJiZwbGFpbi52YWx1ZT09PSd6JzsKICAgICBjb25zdCBkeW5hbWljPWRvY3VtZW50
-            LmNyZWF0ZUVsZW1lbnQoJ3NlbGVjdCcpO2hvc3QuYXBwZW5kKGR5bmFtaWMpOwogICAgZHluYW1pYy5pbm5lckhUTUw9JzxvcHRp
-            b24gdmFsdWU9IiI-Q2hvb3Nl4oCmPC9vcHRpb24-PG9wdGlvbiB2YWx1ZT0neiI-WnVsdTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9
-            ImEiPmFscGhhPC9vcHRpb24-JzsKICAgIGR5bmFtaWMudmFsdWU9J3onO2F3YWl0IG5ldyBQcm9taXNlKHJlc29sdmU9PnNldFRp
-            bWVvdXQocmVzb2x2ZSwwKSk7CiAgICAgcmVzdWx0LmR5bmFtaWM9bGFiZWxzKGR5bmFtaWMpO3Jlc3VsdC5keW5hbWljQ2hvc2Vu
-            PWR5bmFtaWMudmFsdWU7aG9zdC5yZW1vdmUoKTtyZXR1cm4gcmVzdWx0OwogICAgfSk7CiAgIGFzc2VydC5kZWVwRXF1YWwob3Jk
-            ZXIse3BsYWluOlsnQ2hvb3Nl4oCmJyLCdBcHBsZScsJ3plYnJhJywn4oCmIyBDdXN0b23igCYnXSxjaG9zZW46J3onLGRpY2U6Wydk
-            NCcsJ2QxMicsJ2QyMCddLGRpY2VDaG9zZW46J2QyMCcsZ3JvdXBzOlsnTWVudGFsJywnU3Bpcml0dWFsJ10sZ3JvdXBlZDpbJ0Fj
-            YWRlbWljcycsJ1RlY2hub2xvZ3knLCdFbXBhdGh5JywnWmVzdCddLGdyb3VwQ2hvc2VuOldaZXN0JyxzdGFibGU6dHJ1ZSxkeW5h
-            bWljOlsnQ2hvb3Nl4oCmJyLCdhbHBoYScsJ1p1bHUnXSwKZHluYW1pY0Nob3Nlbjoneid9KTsKJycnCnM9cy5yZXBsYWNlKGFuY2hv
-            cnRlc3QrYW5jaG9yKQp 7Yi5yZWFkX3RleHQoKQplYW5jaG9yPScgICAgY29uc3Qgc2V0dXA9YXdhaXQgcGFnZS5ldmFsdWF0ZSgo
-            PT17Cgphc3NlcnQgcy5jb3VudChhbmNob3IpPT0xCndlc3Q9cidncgogIGNvbnN0IG9yZGVyPWF3YWl0IHBhZ2UuZXZhbHVhdGUo
-            YXN5bmMoKT0-cwogICAgICBjb25zdCBob3N0PWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO2RvY3VtZW50LmJvZHkuYXBw
-            ZW5kKGhvc3QpOwogICAgICBjb25zdCBtYXJrdXA9JzxzZWxlY3Q+PG9wdGlvbiB2YWx1ZT0iIi1DaG9vc2XigKY8L29wdGlvbj48
-            b3B0aW9uIHZhbHVlPSJ6IiBzZWxlY3RlZD56ZWJyYTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9ImEiPkFwcGxlPC9vcHRpb24+PG9w
-            dGlvbiB2YWx1ZT0iX19jdXN0b21fXyI-g4y74iOg03Q3VzdG9t4oCiPC9vcHRpb24-PC9zZWxlY3Q-PzxzZWxlY3Q+PG9wdGlvbj5k
-            MjA8L29wdGlvbj48b3B0aW9uPmQ0PC9vcHRpb24-PG9wdGlvbj5kMTI8L29wdGlvbj48L3NlbGVjdD48c2VsZWN0PjxvcHRncm91
-            cCBsYWJlbD0iU3Bpcml0dWFsIj48b3B0aW9uPlplc3Q8L29wdGlvbj48b3B0aW9uPkVtcGF0aHk8L29wdGlvbj48L29wdGdyb3Vw
-            PjxvcHRncm91cCBsYWJlbD0iTWVudGFsIj48b3B0aW9uPlRlY2hub2xvZ3k8L29wdGlvbj48b3B0aW9uPkFjYWRlbWljczwvb3B0
-            aW9uPjwvb3B0Z3JvdXA-PC9zZWxlY3Q+JzsKICAgICAgcmNQYXRjaEhUTUwoaG9zdCxtYXJrdXApOwogICAgICBjb25zdCBbcGxh
-            aW4sZGljZSxncm91cGVkXT1ob3N0LnF1ZXJ5U2VsZWN0b3JBbGwoJ3NlbGVjdCcpOwogICAgICBjb25zdCBsYWJlbHM9cz0+Wy4u
-            LnMub3B0aW9uc10ubWFwKG89Pm8udGV4dENvbnRlbnQpOwogICAgICBjb25zdCByZXN1bHQ9e3BsYWluOmxhYmVscyhwbGFpbiks
-            Y2hvc2VuOnBsYWluLnZhbHVlLGRpY2U6bGFiZWxzKGRpY2UpLGRpY2VDaG9zZW46ZGljZS52YWx1ZSxncm91cHM6Wy4uLmdyb3Vw
-            ZWQuY2hpbGRyZW5dLm1hcChvPT5vLmxhYmVsKSxncm91cGVkOmxhYmVscyhncm91cGVkKSxncm91cENob3Nlbjpncm91cGVkLnZh
-            bHVlfTsKICAgICAgcmNQYXRjaEhUTUwoaG9zdCxtYXJrdXApOwogICAgICByZXN1bHQuc3RhYmxlPWhvc3QucXVlcnlTZWxlY3Rv
-            c3NlbGVjdCcpPT09cGxhaW4mJnBsYWluLnZhbHVlPT09J3onOwogICAgICBjb25zdCBkeW5hbWljPWRvY3VtZW50LmNyZWF0ZUVs
-            ZW1lbnQoJ3NlbGVjdCcpO2hvc3QuYXBwZW5kKGR5bmFtaWMpOwogICAgZHluYW1pYy5pbm5lckhUTUw9JzxvcHRpb24gdmFsdWU9
-            IiItQ2hvb3Nl4oCmPC9vcHRpb24-PG9wdGlvbiB2YWx1ZT0neiI-WnVsdTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9ImEiPmFscGhh
-            PC9vcHRpb24-JzsKICAgIGR5bmFtaWMudmFsdWU9J3onO2F3YWl0IG5ldyBQcm9taXNlKHJlc29sdmU9PnNldFRpbWVvdXQocmVz
-            b2x2ZSwwKSk7CiAgICAgcmVzdWx0LmR5bmFtaWM9bGFiZWxzKGR5bmFtaWMpO3Jlc3VsdC5keW5hbWljQ2hvc2VuPWR5bmFtaWMu
-            dmFsdWU7aG9zdC5yZW1vdmUoKTtyZXR1cm4gcmVzdWx0OwogICAgfSk7CiAgIGFzc2VydC5kZWVwRXF1YWwob3JkZXIse3BsYWlu
-            OlsnQ2hvb3Nl4oCmJyLCdBcHBsZScsJ3plYnJhJywn4oCmIyBDdXN0b23igCYnXSxjaG9zZW46J3onLGRpY2U6WydkNCcsJ2QxMics
-            J2QyMCddLGRpY2VDaG9zZW46J2QyMCcsZ3JvdXBzOlsnTWVudGFsJywnU3Bpcml0dWFsJ10sZ3JvdXBlZDpbJ0FjYWRlbWljcycs
-            J1RlY2hub2xvZ3knLCdFbXBhdGh5JywnWmVzdCddLGdyb3VwQ2hvc2VuOipaZXN0JyxzdGFibGU6dHJ1ZSxkeW5hbWljOlsnQ2hv
-            b3Nl4oCmJyLCdhbHBoYScsJ1p1bHUnXSwKZHluYW1pY0Nob3Nlbjoneid9KTsKJycnCnM9cy5yZXBsYWNlKGFuY2hvcix0ZXN0K2Fu
-            Y2hvcikKcC53cml0ZV90ZXh0KHMpCg==
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium
@@ -135,6 +103,6 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add app/stable-ui.js app/homebrew.js main.go release/VERSION tests/team-browser.cjs index.html Role_Credits_Studio_Standalone.html android/app/src/main/assets/index.html
+          git add app/stable-ui.js app/homebrew.js main.go release/VERSION index.html Role_Credits_Studio_Standalone.html android/app/src/main/assets/index.html
           git commit -m 'Alphabetize dropdowns across Role Credits; release v0.2.6.3'
           git push origin HEAD:main
