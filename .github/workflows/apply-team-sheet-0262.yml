@@ -1,0 +1,53 @@
+name: Role Credits Team Sheet Fix 0.2.6.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.25.0'
+      - name: Fetch v0.2.6.2 source patch
+        run: |
+          set -euo pipefail
+          test "$(cat release/VERSION)" = "0.2.6.1"
+          curl -fL --retry 3 'https://drive.google.com/uc?export=download&id=1d4mTUenhBVQ24XX4o5e5BbPZN5tPps1t' -o /tmp/rc-team.zip
+          unzip -t /tmp/rc-team.zip
+          mkdir -p /tmp/rc-team
+          unzip -q /tmp/rc-team.zip -d /tmp/rc-team
+          test -s /tmp/rc-team/patch_release_0262.mjs
+      - name: Apply and verify Team Sheet update
+        run: |
+          node /tmp/rc-team/patch_release_0262.mjs "$GITHUB_WORKSPACE"
+          node /tmp/rc-team/patch_release_0262.mjs "$GITHUB_WORKSPACE" --verify-only
+          node scripts/sync-app.mjs --check
+          python3 release/check_release.py 0.2.6.2
+          node --check /tmp/rc-team/team_patch.js
+          node --check tests/team-browser.cjs
+      - name: Full unit and browser regression suite
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:browser
+      - name: Commit tested v0.2.6.2 sources
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html Role_Credits_Studio_Standalone.html android/app/src/main/assets/index.html app/homebrew.js main.go release/VERSION release/RELEASE_NOTES.md package.json tests/team-browser.cjs
+          git diff --cached --check
+          git commit -m "Release 0.2.6.2: team sheet and acquisition parity"
+          git push origin HEAD:main
+      - name: Trigger signed Windows and Android release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cross-platform-release.yml --ref main -f version=0.2.6.2 -f channel=prerelease
