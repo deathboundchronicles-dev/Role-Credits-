@@ -2482,6 +2482,81 @@
 .rc-comp-track .rc-comp-current{flex:1 1 45px;width:45px;min-width:0;padding:4px;text-align:center;font-weight:800;font-size:1rem}.rc-comp-track .rc-comp-actions{gap:4px}.rc-comp-track .rc-comp-actions span{flex:0 0 auto;font-size:.82rem}.rc-comp-health{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
 
 </style>
+<style id="rc-team-play-v0262">
+/* Role Credits v0.2.6.2 | Team Play Sheet: desktop, Android and standalone parity */
+#team .rc-team-overview { padding: 12px 16px; }
+#team .rc-team-identity {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 15px;border:1px solid #b5ccd9;border-radius:12px;background:#f2f8fc;}
+#team .rc-team-identity h3 {margin:2px 0 4px;font-size:clamp(1.2rem,2.4vw,1.55rem);color:#1c3e57;}
+#team .rc-team-identity p {margin:0;font-size:.86rem;line-height:1.5;overflow-wrap:anywhere;}
+#team .rc-team-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:10px 0;}
+#team .rc-team-metric {display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 11px;min-width:0;border:1px solid #b5ccd9;border-radius:10px;background:#fff;}
+#team .rc-team-metric > strong {font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums;color:#153d60;}
+#team .rc-team-metric small {font-size:.68rem;font-weight:700;color:#476981;line-height:1.3;}
+#team .rc-team-metric button {min-height:35px;}
+#team .rc-team-stepper {display:flex;align-items:center;gap:7px;}
+#team .rc-team-stepper strong {font-size:1.45rem;min-width:2ch;text-align:center;color:#153d60;}
+#team .rc-team-stepper button {min-height:36px;min-width:36px;font-size:1.15rem;font-weight:900;}
+#team .rc-team-package {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid #adc5d5;background:#e7f1f8;}
+#team .rc-team-package > div {min-width:0;flex:1;overflow-wrap:anywhere;}
+#team .rc-team-package p {margin:5px 0;line-height:1.45;font-size:.89rem;white-space:pre-wrap;}
+#team .rc-team-package small {display:block;font-size:.76rem;}
+#team .rc-team-package button {flex-shrink:0;min-height:44px;}
+#team .rc-team-dossier-summary {margin:0 16px 10px;padding:8px 10px;border:1px solid #c1d4e2;border-radius:8px;}
+#team .rc-team-dossier-summary > summary {cursor:pointer;font-weight:800;}
+#team .rc-team-dossier-summary .grid {margin-top:12px;}
+#team .team-play-sheet {grid-template-columns:repeat(2,minmax(0,1fr));}
+#team .team-play-sheet > section {min-width:0;}
+#team .team-play-sheet > section[data-team-section="assets"],#team .team-play-sheet > section[data-team-section="reserve"] {grid-column:1 / -1;}
+#team .rc-team-roster-row {display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:6px;align-items:center;min-width:0;}
+#team .rc-team-roster-row button {min-height:38px;font-size:1.1rem;}
+#team .rc-team-acquire {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:end;padding:12px;border-radius:10px;border:1px solid #abc7d8;background:#edf5f9;min-width:0;}
+#team .rc-team-acquire > label {grid-column:1 / -1;min-width:0;}
+#team .rc-team-acquire select,#team .rc-team-item select,#team .rc-team-item input {width:100%;min-width:0;max-width:100%;min-height:43px;position:relative;z-index:2;appearance:auto;-webkit-appearance:menulist;background:#fff;color:#193d56;border:1px solid #7397ac;border-radius:8px;}
+#team .rc-team-acquire .rc-team-preview {grid-column:1 / -1;padding:8px 10px;line-height:1.5;font-size:.8rem;min-width:0;overflow-wrap:anywhere;border:1px solid #d0dfe8;border-radius:8px;background:#fff;}
+#team .rc-team-acquire > button {min-height:43px;min-width:0;}
+#team .rc-team-acquire .rc-team-access-check {display:flex;align-items:center;gap:8px;grid-column:1 / -1;font-size:.8rem;}
+#team .rc-team-acquire .rc-team-access-check input {width:auto;min-height:unset;}
+#team .rc-team-owned-head {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 2px;font-size:.85rem;}
+#team .rc-team-owned-head span {color:#47657c;font-size:.73rem;}
+#team .rc-team-item {min-width:0;padding:10px 11px;border:1px solid #b8cfdd;border-radius:10px;background:#fff;box-shadow:0 2px 5px #1238500c;}
+#team .rc-team-item-heading {display:flex;justify-content:space-between;align-items:start;gap:10px;min-width:0;}
+#team .rc-team-item-heading > div:first-child {min-width:0;flex:1;overflow-wrap:anywhere;}
+#team .rc-team-item-heading b {display:block;font-size:.95rem;color:#183b54;}
+#team .rc-team-item-heading small {display:block;margin-top:3px;font-size:.72rem;color:#456780;}
+#team .rc-team-item-heading label {min-width:120px;max-width:185px;font-size:.74rem;}
+#team .rc-team-item-heading label select {margin-top:5px;}
+#team .rc-team-item p {margin:7px 0;overflow-wrap:anywhere;font-size:.79rem;line-height:1.5;}
+#team .rc-team-action-buttons {display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+#team .rc-team-action-buttons button {min-height:37px;}
+#team .rc-team-dossier {margin-top:9px;border-top:1px dashed #b8cbd8;padding-top:7px;}
+#team .rc-team-dossier summary {cursor:pointer;font-size:.78rem;font-weight:800;}
+#team .rc-team-dossier textarea {width:100%;max-width:100%;box-sizing:border-box;min-height:60px;}
+#team .rc-team-use-count {display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;}
+#team .rc-team-use-count strong {color:#163f59;font-size:1.1rem;font-variant-numeric:tabular-nums;}
+#team #assets,#team #teamReserve {min-width:0;}
+#growthWorkspace .growth-row > label,#teamBuilder .rc-team-starting-picker {min-width:0;}
+#growthWorkspace .catalog-select,#teamBuilder .rc-team-catalog,#team .rc-team-catalog {display:block!important;width:100%!important;min-width:0!important;max-width:100%;min-height:43px;position:relative;z-index:1;appearance:auto;-webkit-appearance:menulist;}
+#teamBuilder .rc-team-starting-list {display:grid;gap:7px;margin-top:10px;}
+#teamBuilder .rc-team-starting-line {display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid #c4d9e5;border-radius:8px;padding:9px 10px;min-width:0;}
+#teamBuilder .rc-team-starting-line > span {min-width:0;overflow-wrap:anywhere;}
+#teamBuilder .rc-team-starting-line button {flex-shrink:0;}
+@media(max-width:760px){
+ #team .rc-team-overview {padding:10px;}
+ #team .team-play-sheet {grid-template-columns:minmax(0,1fr);padding:10px;gap:10px;}
+ #team .team-play-sheet > section[data-team-section="assets"],#team .team-play-sheet > section[data-team-section="reserve"] {grid-column:auto;}
+ #team .rc-team-acquire {grid-template-columns:repeat(2,minmax(0,1fr));}
+ #team .rc-team-identity,#team .rc-team-package {align-items:stretch;}
+ #team .rc-team-package {flex-wrap:wrap;}
+ #team .rc-team-package button {width:100%;}
+}
+@media(max-width:420px){
+ #team .rc-team-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+ #team .rc-team-item-heading {flex-wrap:wrap;}
+ #team .rc-team-item-heading label {max-width:none;width:100%;}
+ #team .rc-team-acquire {grid-template-columns:minmax(0,1fr);}
+}
+
+</style>
 </head>
   <body>
     <header>
@@ -2772,7 +2847,7 @@
             </div>
             <div class="hero-figures"><span class="hero-figure large"><img data-token-art="Asset" alt=""></span><span class="hero-figure"><img data-token-art="Vehicle" alt=""></span><span class="hero-figure"><img data-token-art="Ally" alt=""></span></div>
           </div>
-          <div class="grid">
+          <div id="teamPlayOverview" class="rc-team-overview"></div><details class="rc-team-dossier-summary"><summary>Identity & permanent Team Attributes (reference)</summary><div class="grid">
             <label>Team / Series<input data-bind="team.name" /></label
             ><label>Concept<input data-bind="team.concept" /></label
             ><label>HQ / Base<input data-bind="team.hq" /></label
@@ -2790,29 +2865,30 @@
             ><label
               >Respect<input type="number" data-bind="team.respect"
             /></label>
-          </div>
-          <div class="sheet">
+          </div></details>
+          <div class="sheet team-play-sheet">
             <section>
               <h3>Roster</h3>
               <div class="rows" id="roster"></div>
             </section>
-            <section>
+            <section data-team-section="assets">
               <h3>Assets / HQ Infrastructure</h3>
               <div class="rows" id="assets"></div>
             </section>
-            <section>
+            <section data-team-section="reserve">
               <h3>Team Reserve</h3>
               <div class="rows" id="teamReserve"></div>
             </section>
             <section>
               <h3>Package Power / Trouble</h3>
               <label>Power<textarea rows="4" data-bind="team.packagePower"></textarea></label>
-              <label>Trouble<textarea rows="3" data-bind="team.trouble"></textarea></label>
+              <label>Trouble<textarea rows="3" data-bind="team.trouble"></textarea></label><label>Immediate Problems / Enemies / Debts<textarea rows="3" data-bind="team.problems"></textarea></label>
             </section>
             <section>
-              <h3>Damage, Fallout & Crises</h3>
+              <h3>Damage, Fallout & Crises</h3><p class="inline-note">Persistent consequences and scars for the entire Team.</p>
               <textarea rows="10" data-bind="team.fallout"></textarea>
             </section>
+            <section><h3>Active Mission / Session Notes</h3><p class="inline-note">Use this scratchpad for leads, contacts, current objectives and temporary operational notes.</p><textarea rows="7" data-bind="team.playNotes" aria-label="Team current Mission notes"></textarea></section>
           </div>
         </div>
       </div>
@@ -3139,7 +3215,7 @@
       }
     }
     const items = all.filter(item => chosen.has(key(item)));
-    return { format: FORMAT, schemaVersion: VERSION, appVersion: options.appVersion || "0.2.6.1", kind: options.backup ? "backup" : "pack",
+    return { format: FORMAT, schemaVersion: VERSION, appVersion: options.appVersion || "0.2.6.2", kind: options.backup ? "backup" : "pack",
       name: options.name || "Homebrew Library", exportedAt: new Date().toISOString(), items,
       collections: clone(library.collections || []).map(collection => ({ ...collection, members: collection.members.filter(member => chosen.has(member.type + ":" + member.id)) })).filter(collection => collection.members.length) };
   }
@@ -4904,11 +4980,120 @@
           })
           .join(""));
       }
-      function renderTeam() {
-        rcPatchHTML(roster, state.team.roster.map((x,i)=>`<input placeholder="Cast member ${i+1}" value="${esc(x)}" oninput="state.team.roster[${i}]=this.value;save(false)">`).join(""));
-        rcPatchHTML(assets, `<label>Add / Acquire Asset<select onchange="playAssetSelect(this.value)">${catalogOptions("asset")}</select></label><p class="inline-note">Existing designs route through Growth & Acquisitions for Team Token payment. Custom… opens the rules-enforced Asset Builder.</p>` + state.team.assets.map((x,i)=>typeof x==="string"?`<input placeholder="Legacy Asset ${i+1}" value="${esc(x)}" oninput="state.team.assets[${i}]=this.value;save(false)">`:`<div class="tech-sheet-card"><b>${esc(x.name)}</b> · R${x.rating} ${esc(x.classification)}/${esc(x.subcategory)} · ${esc(x.state||"Fine")}<br><small>Tags: ${esc(rcSplitTags(x.tags).join(' / ')||'None recorded')} · Use Tag interactions for Edge and +1 damage on a successful damaging hit.</small><br><span class="inline-note">${esc(x.functionText||"")} ${esc(x.use||"")}</span><div class="mini-actions"><button onclick="removeTeamAsset(${i})">Remove</button></div></div>`).join(""));
-        const tr=document.getElementById("teamReserve"); if(tr) rcPatchHTML(tr, `<label>Acquire Equipment<select onchange="playEquipmentSelect(this.value)">${catalogOptions("equipment")}</select></label><p class="inline-note">Purchased Equipment lives in Team Reserve and becomes available in Character Mission Loadout dropdowns.</p>`+((state.team.reserve||[]).map((x,i)=>`<div class="tech-sheet-card"><b>${esc(x.name)}</b> · R${x.rank} ${esc(x.category)} · ${esc(x.availability)} · ${x.uses} Uses<br><span class="inline-note">${esc(x.effect||"")}</span><div class="mini-actions"><button onclick="removeReserveEquipment(${i})">Remove</button></div></div>`).join("")||`<p class="inline-note">No purchased Equipment in Team Reserve.</p>`));
+      /* RC_TEAM_0262_FUNCTIONS */
+      // TEAM PLAY / v0.2.6.2: shared rules catalogue and at-table tracking.
+      function teamPlayLocked(){return typeof mpIsPlayer==='function' && mpIsPlayer();}
+      function teamPlayReady(){
+        state.team ||= {};
+        state.team.roster = Array.isArray(state.team.roster)?state.team.roster:[];
+        state.team.assets = Array.isArray(state.team.assets)?state.team.assets:[];
+        state.team.reserve = Array.isArray(state.team.reserve)?state.team.reserve:[];
+        state.team.packagePowerUsed = !!state.team.packagePowerUsed;
+        state.team.playNotes ||= '';
+        state.team.problems ||= '';
       }
+      function teamNumber(value,fallback=0){const n=Number(value);return Number.isFinite(n)?n:fallback;}
+      function teamAdjustTrack(field,change){
+        if(teamPlayLocked())return alert('Only the Director can edit shared Team resources online.');
+        if(!['heat','respect'].includes(field))return;
+        state.team[field]=Math.min(5,Math.max(0,teamNumber(state.team[field])+change));
+        save(false);bind();renderTeam();
+      }
+      function teamTogglePower(){
+        if(teamPlayLocked())return alert('Only the Director can change shared Team state online.');
+        teamPlayReady();state.team.packagePowerUsed=!state.team.packagePowerUsed;save(false);renderTeam();
+      }
+      function teamAddRoster(){
+        if(teamPlayLocked())return alert('Only the Director can change shared Team state online.');
+        teamPlayReady();state.team.roster.push('');save(false);renderTeam();
+      }
+      function teamRemoveRoster(index){
+        if(teamPlayLocked())return alert('Only the Director can change shared Team state online.');
+        if(index<0||index>=state.team.roster.length)return;
+        if(state.team.roster[index]&&!confirm('Remove this name from the Team roster?'))return;
+        state.team.roster.splice(index,1);save(false);renderTeam();
+      }
+      function teamSetAssetState(index,next){
+        if(teamPlayLocked())return alert('Only the Director can change shared Team assets online.');
+        const a=state.team.assets?.[index];if(!a||typeof a!=='object')return;
+        if(!['Fine','Damaged','Unavailable'].includes(next))return;
+        if(next==='Fine'&&(a.state||'Fine')!=='Fine')return alert('Use the paid Repair action to restore a damaged Team Asset, or record a Storyteller correction in the Token Ledger.');
+        a.state=next;save(false);renderTeam();renderGrowth();
+      }
+      function teamSetAssetNotes(index,value){
+        if(teamPlayLocked())return;
+        const a=state.team.assets?.[index];if(!a||typeof a!=='object')return;
+        a.playNotes=value;save(false);
+      }
+      function teamSetReserveUses(index,value){
+        if(teamPlayLocked())return alert('Only the Director can change shared Equipment online.');
+        const e=state.team.reserve?.[index];if(!e||typeof e!=='object')return;
+        const max=Math.max(0,Math.floor(teamNumber(e.uses,equipmentRank[+e.rank||1]?.uses||0)));
+        const next=Math.max(0,Math.min(max,Math.floor(teamNumber(value))));
+        const current=Math.max(0,Math.min(max,Math.floor(teamNumber(e.usesRemaining,max))));
+        if(next>current&&!confirm('Restore Equipment Uses? Confirm a Mission refresh, correction or Storyteller ruling.'))return renderTeam();
+        e.usesRemaining=next;save(false);renderTeam();
+      }
+      function teamSpendReserveUse(index){
+        const e=state.team.reserve?.[index];if(!e||typeof e!=='object')return;
+        const max=Math.max(0,Math.floor(teamNumber(e.uses,equipmentRank[+e.rank||1]?.uses||0)));
+        const current=Math.max(0,Math.min(max,Math.floor(teamNumber(e.usesRemaining,max))));
+        if(!current)return alert('No Equipment Uses remain.');
+        teamSetReserveUses(index,current-1);
+      }
+      function teamRemoveAssetPlay(index){
+        if(teamPlayLocked())return alert('Only the Director can remove shared Team assets online.');
+        const name=state.team.assets?.[index]?.name||'this Asset';
+        if(confirm(`Remove ${name} from the Team? No Team Tokens will be refunded.`))removeTeamAsset(index);
+      }
+      function teamRemoveEquipmentPlay(index){
+        if(teamPlayLocked())return alert('Only the Director can remove shared Equipment online.');
+        const name=state.team.reserve?.[index]?.name||'this Equipment';
+        if(confirm(`Remove ${name} from the Team Reserve? No Team Tokens will be refunded.`))removeReserveEquipment(index);
+      }
+      function teamChooseCatalog(kind,value){
+        if(!['asset','equipment'].includes(kind))return;
+        if(value==='__custom__')return openCustomBuilder(kind,'teamSheet');
+        state.growth.selections[kind]=value;
+        save(false);renderTeam();
+      }
+      function teamSelectedPreview(kind){
+        const ref=state.growth.selections[kind],entry=catalogResolve(kind,ref);
+        if(!entry)return `<span class="inline-note">Select a Rulebook or saved custom ${esc(kind)}. The selection is free; acquiring it uses Team Tokens.</span>`;
+        const item=entry.item,rate=kind==='asset'?assetRank[+item.rating||1]:equipmentRank[+item.rank||1];
+        return `<b>${esc(item.name)}</b> · R${esc(item.rating||item.rank||1)} · ${esc(entry.source)} · <b>${rate?.cost||0} TT</b><div>${esc(item.use||item.effect||item.functionText||'')}</div>`;
+      }
+      function teamResourceControl(field,title){
+        const value=Math.floor(teamNumber(state.team[field])),locked=teamPlayLocked(),disabled=locked?'disabled title="Director-controlled during online play"':'';
+        return `<div class="rc-team-metric"><small>${title}</small><div class="rc-team-stepper"><button type="button" aria-label="Decrease ${title}" ${disabled} onclick="teamAdjustTrack('${field}',-1)">−</button><strong>${value}</strong><button type="button" aria-label="Increase ${title}" ${disabled} onclick="teamAdjustTrack('${field}',1)">+</button></div><small>0–5 track</small></div>`;
+      }
+      function teamAssetSheetCard(x,i){
+        if(typeof x==='string')return `<label>Legacy Asset ${i+1}<input aria-label="Legacy Asset ${i+1}" placeholder="Asset label" value="${esc(x)}" oninput="state.team.assets[${i}]=this.value;save(false)"></label>`;
+        const stateValue=String(x.state||'Fine'),cost=assetRank[+x.rating||1]?.repair||0,locked=teamPlayLocked()?'disabled':'';
+        const tags=rcSplitTags(x.tags).join(' · ')||'None';
+        const states=['Fine','Damaged','Unavailable'];if(!states.includes(stateValue))states.push(stateValue);
+        return `<article class="rc-team-item" data-key="team-asset-${i}"><div class="rc-team-item-heading"><div><b>${esc(x.name||'Unnamed Asset')}</b><small>R${esc(x.rating||1)} · ${esc(x.classification||'Asset')} / ${esc(x.subcategory||'Unspecified')}</small></div><label>Status<select aria-label="${esc(x.name)} asset status" ${locked} onchange="teamSetAssetState(${i},this.value)">${states.map(s=>`<option value="${esc(s)}" ${stateValue===s?'selected':''} ${s==='Fine'&&stateValue!=='Fine'?'disabled':''}>${esc(s)}</option>`).join('')}</select></label></div><p><b>Tags:</b> ${esc(tags)}</p><div class="rc-team-action-buttons"><button class="btn" ${locked||stateValue==='Fine'||(+state.team.tokens||0)<cost?'disabled':''} onclick="growthRepairAsset(${i})">Repair · ${cost} TT</button><button ${locked} onclick="teamRemoveAssetPlay(${i})">Remove</button></div><details class="rc-team-dossier"><summary>Function, Use, Vulnerability & Notes</summary><p><b>Function:</b> ${esc(x.functionText||'Not recorded')}</p><p><b>Use:</b> ${esc(x.use||'Not recorded')}</p><p><b>Vulnerability:</b> ${esc(x.vulnerability||'Not recorded')}</p><label>Table Notes<textarea rows="2" aria-label="${esc(x.name)} operational notes" ${locked} oninput="teamSetAssetNotes(${i},this.value)">${esc(x.playNotes||'')}</textarea></label></details></article>`;
+      }
+      function teamReserveSheetCard(x,i){
+        if(!x||typeof x!=='object')return '';
+        const max=Math.max(0,Math.floor(teamNumber(x.uses,equipmentRank[+x.rank||1]?.uses||0))),remaining=Math.max(0,Math.min(max,Math.floor(teamNumber(x.usesRemaining,max)))),locked=teamPlayLocked()?'disabled':'';
+        return `<article class="rc-team-item" data-key="team-reserve-${i}"><div class="rc-team-item-heading"><div><b>${esc(x.name||'Equipment')}</b><small>R${esc(x.rank||1)} · ${esc(x.category||'Equipment')} · ${esc(x.availability||'Common')}</small></div><div class="rc-team-use-count"><small>Uses remaining</small><strong>${remaining}/${max}</strong></div></div><p>${esc(x.effect||x.functionText||'No effect recorded')}</p><div class="rc-team-action-buttons"><button class="btn" ${locked||!remaining?'disabled':''} onclick="teamSpendReserveUse(${i})">Use 1</button><button ${locked} onclick="teamSetReserveUses(${i},${max})">Reset Uses</button><button ${locked} onclick="teamRemoveEquipmentPlay(${i})">Remove</button></div><details class="rc-team-dossier"><summary>Set an exact Uses value</summary><label>Remaining Uses<input type="number" min="0" max="${max}" value="${remaining}" aria-label="${esc(x.name)} remaining uses" ${locked} onchange="teamSetReserveUses(${i},this.value)"></label></details></article>`;
+      }
+      function renderTeam() {
+        teamPlayReady();
+        const t=state.team,locked=teamPlayLocked(),disabled=locked?'disabled title="Director-controlled during online play"':'';
+        const overview=document.getElementById('teamPlayOverview');
+        if(overview)rcPatchHTML(overview,`<div class="rc-team-identity"><div><span class="hero-kicker">AT-THE-TABLE TEAM SHEET</span><h3>${esc(t.name||'Untitled Series')}</h3><p>${esc(t.concept||'Team concept not recorded')} · <b>HQ:</b> ${esc(t.hq||'Not established')}</p></div><button class="btn" onclick="goCreate('teamBuilderPanel')">Team Builder</button></div><div class="rc-team-metrics"><div class="rc-team-metric"><small>Security / Labor / Logistics</small><strong>${teamNumber(t.security,0)} / ${teamNumber(t.labor,0)} / ${teamNumber(t.logistics,0)}</strong><small>Build attributes · edited in Builder</small></div><div class="rc-team-metric"><small>Team Strength Rating</small><strong>${teamTSR()}</strong><small>TSR · average, rounded down</small></div><div class="rc-team-metric"><small>Team Tokens</small><strong>${Math.max(0,teamNumber(t.tokens))} TT</strong><button onclick="goGrowth()">Awards & Acquisitions</button></div>${teamResourceControl('heat','Heat')}${teamResourceControl('respect','Respect')}</div><div class="rc-team-package"><div><strong>Package: ${esc(t.package||'None recorded')}</strong><p>${esc(t.packagePower||'Record the once-per-Mission Package Power in Team Builder.')}</p><small>Starting Trouble: ${esc(t.trouble||'Not recorded')}</small></div><button class="btn ${t.packagePowerUsed?'':'yellow'}" ${disabled} onclick="teamTogglePower()">${t.packagePowerUsed?'Power Used · Mark Ready':'Power Ready · Mark Used'}</button></div>`);
+        const rosterEl=document.getElementById('roster');
+        rcPatchHTML(rosterEl,t.roster.map((x,i)=>`<div class="rc-team-roster-row" data-key="team-roster-${i}"><input aria-label="Cast member ${i+1}" placeholder="Cast member ${i+1}" value="${esc(x)}" ${disabled} oninput="state.team.roster[${i}]=this.value;save(false)"><button type="button" aria-label="Remove cast member ${i+1}" ${disabled} onclick="teamRemoveRoster(${i})">×</button></div>`).join('')+`<button type="button" class="btn" ${disabled} onclick="teamAddRoster()">+ Add Cast Member</button>`);
+        const assetEntry=catalogResolve('asset',state.growth.selections.asset),assetCost=assetRank[+assetEntry?.item?.rating||1]?.cost||0;
+        const assetsEl=document.getElementById('assets');
+        rcPatchHTML(assetsEl,`<div class="rc-team-acquire"><label>Rulebook & Custom Team Asset<select id="teamAssetCatalogue" class="catalog-select rc-team-catalog" aria-label="Team Asset catalogue" ${disabled} onchange="teamChooseCatalog('asset',this.value)">${catalogOptions('asset',state.growth.selections.asset)}</select></label><div class="rc-team-preview">${teamSelectedPreview('asset')}</div><button class="btn yellow" ${disabled||!assetEntry||(+t.tokens||0)<assetCost?'disabled':''} onclick="growthBuyAsset()">${assetEntry?`Acquire · ${assetCost} TT`:'Choose an Asset'}</button><button class="btn" ${disabled} onclick="openCustomBuilder('asset','teamSheet')">+ Build Custom Asset</button></div><div class="rc-team-owned-head"><b>Owned Assets</b><span>${t.assets.filter(x=>x&&typeof x==='object').length} mechanical · ${t.assets.filter(x=>x&&typeof x==='object'&&(x.state||'Fine')!=='Fine').length} requiring attention</span></div>`+(t.assets.length?t.assets.map(teamAssetSheetCard).join(''):'<p class="inline-note">No Assets acquired yet. Choose a Rulebook design or build your own above.</p>'));
+        const equipEntry=catalogResolve('equipment',state.growth.selections.equipment),equipCost=equipmentRank[+equipEntry?.item?.rank||1]?.cost||0;
+        const reserveEl=document.getElementById('teamReserve');
+        rcPatchHTML(reserveEl,`<div class="rc-team-acquire"><label>Rulebook & Custom Equipment<select id="teamEquipmentCatalogue" class="catalog-select rc-team-catalog" aria-label="Team Reserve Equipment catalogue" ${disabled} onchange="teamChooseCatalog('equipment',this.value)">${catalogOptions('equipment',state.growth.selections.equipment)}</select></label><div class="rc-team-preview">${teamSelectedPreview('equipment')}</div><label class="rc-team-access-check"><input type="checkbox" ${state.growth.accessReady?'checked':''} ${disabled} onchange="state.growth.accessReady=this.checked;save(false);renderTeam()"> Fictional access established for Restricted / Rare Equipment</label><button class="btn yellow" ${disabled||!equipEntry||(+t.tokens||0)<equipCost?'disabled':''} onclick="growthBuyEquipment()">${equipEntry?`Acquire · ${equipCost} TT`:'Choose Equipment'}</button><button class="btn" ${disabled} onclick="openCustomBuilder('equipment','teamSheet')">+ Build Custom Equipment</button></div><div class="rc-team-owned-head"><b>Team Reserve</b><span>${t.reserve.length} item${t.reserve.length===1?'':'s'} · tracked Uses</span></div>`+(t.reserve.length?t.reserve.map(teamReserveSheetCard).join(''):'<p class="inline-note">No Equipment in the Reserve. Purchases are shared with Character Loadouts.</p>'));
+      }
+
       function removeTeamAsset(i){state.team.assets.splice(i,1);save(false);renderTeam();}
       function removeReserveEquipment(i){state.team.reserve.splice(i,1);save(false);renderTeam();}
       // GROWTH & ACQUISITIONS — shared catalogues + rules-enforced custom routes
@@ -4937,8 +5122,9 @@
         let list=kind==="technique"?techniqueCatalog():kind==="equipment"?equipmentCatalog():assetCatalog();
         if(opts.rank1)list=list.filter(x=>(+x.item.rank||1)===1);
         if(opts.category)list=list.filter(x=>x.item.category===opts.category);
-        const keyOf=x=>`${String(x.item.name||"").toLowerCase()}|${x.item.rank||x.item.rating||1}`,savedKeys=new Set(list.filter(x=>x.source==="Saved").map(keyOf)),seen=new Set();list=list.filter(x=>{const k=keyOf(x);if(x.source!=="Saved"&&savedKeys.has(k))return false;if(seen.has(k))return false;seen.add(k);return true;});
-        return `<option value="">Choose ${kind}…</option>`+list.map(x=>`<option value="${esc(x.ref)}" ${x.ref===selected?"selected":""}>${esc(x.item.name)} · ${kind==="asset"?`R${x.item.rating}`:`R${x.item.rank}`} · ${esc(x.source)}</option>`).join("")+`<option value="__custom__">＋ Custom ${kind[0].toUpperCase()+kind.slice(1)}…</option>`;
+        const option=x=>`<option value="${esc(x.ref)}" ${x.ref===selected?'selected':''}>${esc(x.item.name)} · ${kind==='asset'?`R${x.item.rating}`:`R${x.item.rank}`} · ${esc(x.source)}</option>`;
+        const groups=['Rulebook','Saved'].map(source=>{const rows=list.filter(x=>x.source===source);return rows.length?`<optgroup label="${source==='Saved'?'Saved / Custom':'Rulebook / Printed'}">${rows.map(option).join('')}</optgroup>`:'';}).join('');
+        return `<option value="">Choose ${kind}…</option>`+groups+`<option value="__custom__">＋ Custom ${kind[0].toUpperCase()+kind.slice(1)}…</option>`;
       }
       function goGrowth(){studioOpenMode('play','growth');renderGrowth();}
       function openCustomBuilder(kind,origin="growth",extra={}){
@@ -4965,7 +5151,8 @@
           goCreate("characterBuilderPanel");return;
         }
         if(ctx.origin==="threatBuilder"){if(kind==="technique"&&!state.creation.threat.techniqueIds.includes(id))state.creation.threat.techniqueIds.push(id);goCreate("threatBuilderPanel");return;}
-        if(ctx.origin==="teamBuilder"){if(kind==="asset"&&!state.creation.team.assetIds.includes(id))state.creation.team.assetIds.push(id);goCreate("teamBuilderPanel");return;}
+        if(ctx.origin==="teamBuilder"){if(kind==="asset"&&!state.creation.team.assetIds.includes(`library-asset:${id}`))state.creation.team.assetIds.push(`library-asset:${id}`);goCreate("teamBuilderPanel");return;}
+        if(ctx.origin==="teamSheet"){state.growth.selections[kind]=ref;studioOpenMode("play","team");renderTeam();return;}
         goGrowth();
       }
       function growthLog(text,currency="",delta=0){state.growth.log.unshift({id:makeId(),at:Date.now(),text,currency,delta});state.growth.log=state.growth.log.slice(0,100);}
@@ -5054,8 +5241,8 @@
             <div class="mini-actions"><button class="btn" onclick="goCreate('signatureBuilderPanel')">Form / Edit Signature Move</button><button class="btn" onclick="openCustomBuilder('technique','growth')">Build Custom Technique</button></div>
           </section>
           <section class="growth-card"><h3>Team Acquisitions</h3><p class="inline-note">Purchases spend Team Tokens and go to the shared Team Reserve or Team Assets. During online play the Director owns these shared purchases.</p>
-            <h4>Equipment / Items</h4><div class="growth-row"><label>Equipment Catalogue<select class="catalog-select" onchange="growthSelectCatalog('equipment',this.value)">${catalogOptions("equipment",g.selections.equipment)}</select></label><button class="btn yellow" onclick="growthBuyEquipment()">Purchase</button></div><label class="toggle"><input type="checkbox" style="width:auto;min-height:0" ${g.accessReady?"checked":""} onchange="state.growth.accessReady=this.checked;save(false);renderGrowth()"> Fictional access established for Restricted / Rare gear</label><div class="growth-catalog-preview">${growthEquipmentPreview()}</div>
-            <h4>Team Assets</h4><div class="growth-row"><label>Asset Catalogue<select class="catalog-select" onchange="growthSelectCatalog('asset',this.value)">${catalogOptions("asset",g.selections.asset)}</select></label><button class="btn yellow" onclick="growthBuyAsset()">Purchase</button></div><div class="growth-catalog-preview">${growthAssetPreview()}</div><h4>Owned Assets / Repairs</h4><div class="growth-owned">${assetsOwned}</div>
+            <h4>Equipment / Items</h4><div class="growth-row"><label>Equipment Catalogue<select id="growthEquipmentCatalogue" class="catalog-select" aria-label="Team Acquisition Equipment catalogue" onchange="growthSelectCatalog('equipment',this.value)">${catalogOptions("equipment",g.selections.equipment)}</select></label><button class="btn yellow" onclick="growthBuyEquipment()">Purchase</button></div><label class="toggle"><input type="checkbox" style="width:auto;min-height:0" ${g.accessReady?"checked":""} onchange="state.growth.accessReady=this.checked;save(false);renderGrowth()"> Fictional access established for Restricted / Rare gear</label><div class="growth-catalog-preview">${growthEquipmentPreview()}</div>
+            <h4>Team Assets</h4><div class="growth-row"><label>Asset Catalogue<select id="growthAssetCatalogue" class="catalog-select" aria-label="Team Acquisition Asset catalogue" onchange="growthSelectCatalog('asset',this.value)">${catalogOptions("asset",g.selections.asset)}</select></label><button class="btn yellow" onclick="growthBuyAsset()">Purchase</button></div><div class="growth-catalog-preview">${growthAssetPreview()}</div><h4>Owned Assets / Repairs</h4><div class="growth-owned">${assetsOwned}</div>
           </section>
         </div>
         <section class="growth-card"><h3>Token Ledger / Awards</h3><p class="inline-note">Use this for Mission rewards, Storyteller awards, corrections, or other explicit rule results. It cannot create a default exchange between Character Tokens and Team Tokens.</p><div class="builder-grid three"><label>Pool<select id="growthLedgerCurrency"><option>CT</option><option>TT</option></select></label><label>Action<select id="growthLedgerMode"><option>Award</option><option>Spend</option></select></label><label>Amount<input id="growthLedgerAmount" type="number" min="1" value="1"></label></div><label>Reason<input id="growthLedgerReason" placeholder="Mission reward, correction, agreed cost, Storyteller award…"></label><button class="btn" onclick="growthAdjustTokens()">Record Token Change</button><h4>Recent Transactions</h4><div class="growth-log">${g.log.length?g.log.slice(0,30).map(x=>`<div class="growth-log-row"><b>${new Date(x.at).toLocaleString()}</b> · ${x.currency?`${x.delta>0?"+":""}${x.delta} ${x.currency} · `:""}${esc(x.text)}</div>`).join(""):'<p class="inline-note">No Growth or acquisition transactions recorded yet.</p>'}</div></section>`);
@@ -6292,11 +6479,32 @@
         <div class="builder-section"><h3>Equipment Builder</h3><div class="builder-grid three"><label>Name<input value="${esc(e.name)}" data-draft-bind="equipment.name"></label><label>Category<select onchange="state.creation.equipment.category=this.value;renderGearAssetBuilder();save(false)">${optionList(["Weapon","Protection","Tool","Consumable"],e.category)}</select></label><label>Rank<select onchange="state.creation.equipment.rank=+this.value;renderGearAssetBuilder();save(false)">${optionList([1,2,3,4,5],+e.rank)}</select></label><label>Availability<select onchange="state.creation.equipment.availability=this.value;renderGearAssetBuilder();save(false)">${optionList(["Common","Restricted","Rare","Unique"],e.availability)}</select></label><label>Tags<input value="${esc(e.tags)}" placeholder="Medical, Bulky, Emergency" data-draft-bind="equipment.tags"></label><label>Derived<input disabled value="Cost ${er.cost} TT · ${er.uses} Uses"></label></div><label>What does it let the user attempt?<textarea rows="2" data-draft-bind="equipment.functionText">${esc(e.functionText)}</textarea></label><label>Defined Effect / when it spends Uses<textarea rows="3" data-draft-bind="equipment.effect">${esc(e.effect)}</textarea></label><label>Drawback / Heat Risk<textarea rows="2" data-draft-bind="equipment.risk">${esc(e.risk)}</textarea></label>${["Restricted","Rare"].includes(e.availability)?`<label class="builder-help warn"><input type="checkbox" style="width:auto;min-height:0" ${e.accessReady?"checked":""} onchange="state.creation.equipment.accessReady=this.checked;renderGearAssetBuilder();save(false)"> Fictional access to this ${e.availability} item has been established.</label>`:""}<div class="validation">${ee.length?ee.map(x=>`<div class="err">✕ ${esc(x)}</div>`).join(""):`<div class="ok">✓ Structurally legal Equipment design.</div>`}${ew.map(x=>`<div class="tip">⚠ ${esc(x)}</div>`).join("")}</div><div class="mini-actions"><button class="primary" onclick="saveEquipmentToLibrary()" ${ee.length?"disabled":""}>Save Design</button><button class="primary" onclick="purchaseEquipment()" ${ee.length||e.availability==="Unique"?"disabled":""}>Purchase to Team Reserve · ${er.cost} TT</button><button onclick="state.creation.equipment=newEquipmentDraft();renderGearAssetBuilder();save(false)">Clear</button></div><h4>Printed Quick Examples</h4><label>Filter Equipment<select onchange="setEquipmentExampleCategory(this.value)">${['All','Weapon','Protection','Tool','Consumable'].map(cat=>`<option value="${cat}" ${equipmentCategoryFilter===cat?'selected':''}>${cat}</option>`).join('')}</select></label><div class="example-grid">${equipmentExamples.map((x,i)=>({x,i})).filter(y=>equipmentCategoryFilter==='All'||y.x.category===equipmentCategoryFilter).map(({x,i})=>`<div class="example-card"><h4>${esc(x.name)}</h4><p>R${x.rank} ${x.category} · ${x.availability}</p><p>${esc(x.effect)}</p><button class="btn" onclick="loadEquipmentExample(${i})">Load</button></div>`).join("")}</div></div>
         <div class="builder-section"><h3>Team Asset Builder</h3><div class="builder-grid three"><label>Name<input value="${esc(a.name)}" data-draft-bind="asset.name"></label><label>Classification<select onchange="setAssetClassification(this.value)">${optionList(Object.keys(assetSubcategories),a.classification)}</select></label><label>Subcategory<select data-draft-bind="asset.subcategory">${optionList(assetSubcategories[a.classification],a.subcategory)}</select></label><label>Rating<select onchange="state.creation.asset.rating=+this.value;renderGearAssetBuilder();save(false)">${optionList([1,2,3,4,5],+a.rating)}</select></label><label>Tags<input value="${esc(a.tags)}" data-draft-bind="asset.tags"></label><label>Derived<input disabled value="${ar.scale} · Buy ${ar.cost} TT · Repair ${ar.repair} TT"></label></div><label>Function<textarea rows="2" data-draft-bind="asset.functionText">${esc(a.functionText)}</textarea></label><label>Use<textarea rows="2" data-draft-bind="asset.use">${esc(a.use)}</textarea></label><label>Vulnerability<textarea rows="2" data-draft-bind="asset.vulnerability">${esc(a.vulnerability)}</textarea></label>${a.classification==="Contact"?`<div class="builder-grid"><label>Price<input value="${esc(a.price)}" data-draft-bind="asset.price"></label><label>Boundary<input value="${esc(a.boundary)}" data-draft-bind="asset.boundary"></label></div>`:""}<label>Notes<textarea rows="2" data-draft-bind="asset.notes">${esc(a.notes)}</textarea></label><div class="validation">${ae.length?ae.map(x=>`<div class="err">✕ ${esc(x)}</div>`).join(""):`<div class="ok">✓ Structurally legal Asset design.</div>`}${aw.map(x=>`<div class="tip">⚠ ${esc(x)}</div>`).join("")}</div><div class="mini-actions"><button class="primary" onclick="saveAssetToLibrary()" ${ae.length?"disabled":""}>Save Asset</button><button class="primary" onclick="purchaseAsset()" ${ae.length?"disabled":""}>Purchase for ${ar.cost} TT</button><button onclick="state.creation.asset=newAssetDraft();renderGearAssetBuilder();save(false)">Clear</button></div><h4>Printed Quick Examples</h4><div class="builder-grid"><label>Resource Classification<select onchange="setAssetExampleFilters(this.value,'All')">${['All',...Object.keys(assetSubcategories)].map(cat=>`<option value="${cat}" ${assetClassFilter===cat?'selected':''}>${cat}</option>`).join('')}</select></label><label>Resource Type<select onchange="setAssetExampleFilters(assetClassFilter,this.value)">${['All',...(assetClassFilter==='All'?Object.values(assetSubcategories).flat():assetSubcategories[assetClassFilter])].map(sub=>`<option value="${sub}" ${assetSubFilter===sub?'selected':''}>${sub}</option>`).join('')}</select></label></div><div class="example-grid">${assetExamples.map((x,i)=>({x,i})).filter(y=>(assetClassFilter==='All'||y.x.classification===assetClassFilter)&&(assetSubFilter==='All'||y.x.subcategory===assetSubFilter)).map(({x,i})=>`<div class="example-card"><h4>${esc(x.name)}</h4><p>R${x.rating} ${x.classification}/${x.subcategory}</p><p>${esc(x.functionText)}</p><button class="btn" onclick="loadAssetExample(${i})">Load</button></div>`).join("")}</div></div>`);}
 
-      function teamDraftErrors(){const d=state.creation.team,e=[];if(!d.name.trim())e.push("Team name is required.");if(!d.concept.trim())e.push("Define the Team concept / kind of show.");if(!d.hq.trim())e.push("Record the Team's narrative HQ or base.");if(!d.package.trim())e.push("Choose or name a Team Package.");if(!d.packagePower.trim())e.push("Record the Package's once-per-Mission power.");if(!d.trouble.trim())e.push("Record Starting Trouble.");const vals=[+d.security,+d.labor,+d.logistics].sort((a,b)=>a-b);if(vals.join(",")!=="0,1,2")e.push("Starting Team Attributes must be exactly 2 / 1 / 0 in any order.");const selected=d.assetIds.map(id=>state.library.assets.find(x=>x.id===id)).filter(Boolean),pts=selected.reduce((n,x)=>n+(+x.rating||0),0);if(pts!==12)e.push(`Starting Assets total ${pts}/12 Asset Points; creation must spend exactly 12.`);if(!d.highRankApproved&&selected.some(x=>+x.rating>3))e.push("Starting Assets normally cap at Rating 3 unless the Storyteller approves an exception.");if(!d.problems.trim())e.push("Write at least one immediate problem, enemy, debt, or aspiration.");if((+d.heat||0)!==0||(+d.respect||0)!==0||(+d.tokens||0)!==0){if(!d.startingExceptionReason.trim())e.push("Non-default starting Heat, Respect, or Team Tokens need a Package/campaign exception noted.");}return e;}
+      function teamDraftAsset(ref){
+        if(!ref)return null;
+        if(ref.startsWith('printed-asset:')||ref.startsWith('library-asset:'))return catalogResolve('asset',ref)?.item||null;
+        return state.library.assets.find(x=>x.id===ref)||null;
+      }
+      function teamDraftSelections(d=state.creation.team){
+        d.assetIds ||= [];
+        return d.assetIds.map(id=>({ref:id,item:teamDraftAsset(id)})).filter(x=>x.item);
+      }
+      function teamBuilderAddCatalog(ref){
+        if(ref==='__custom__')return openCustomBuilder('asset','teamBuilder');
+        if(!ref)return;
+        const d=state.creation.team;d.assetIds ||= [];
+        if(!teamDraftAsset(ref))return alert('This Asset was not found in the Rulebook or your custom catalogue.');
+        if(!d.assetIds.includes(ref))d.assetIds.push(ref);
+        renderTeamBuilder();save(false);
+      }
+      function teamBuilderRemoveAsset(index){
+        const d=state.creation.team;if(!Array.isArray(d.assetIds)||index<0||index>=d.assetIds.length)return;
+        d.assetIds.splice(index,1);renderTeamBuilder();save(false);
+      }
+      function teamDraftErrors(){const d=state.creation.team,e=[];if(!d.name.trim())e.push("Team name is required.");if(!d.concept.trim())e.push("Define the Team concept / kind of show.");if(!d.hq.trim())e.push("Record the Team's narrative HQ or base.");if(!d.package.trim())e.push("Choose or name a Team Package.");if(!d.packagePower.trim())e.push("Record the Package's once-per-Mission power.");if(!d.trouble.trim())e.push("Record Starting Trouble.");const vals=[+d.security,+d.labor,+d.logistics].sort((a,b)=>a-b);if(vals.join(",")!=="0,1,2")e.push("Starting Team Attributes must be exactly 2 / 1 / 0 in any order.");const selected=teamDraftSelections(d).map(x=>x.item),pts=selected.reduce((n,x)=>n+(+x.rating||0),0);if(pts!==12)e.push(`Starting Assets total ${pts}/12 Asset Points; creation must spend exactly 12.`);if(!d.highRankApproved&&selected.some(x=>+x.rating>3))e.push("Starting Assets normally cap at Rating 3 unless the Storyteller approves an exception.");if(!d.problems.trim())e.push("Write at least one immediate problem, enemy, debt, or aspiration.");if((+d.heat||0)!==0||(+d.respect||0)!==0||(+d.tokens||0)!==0){if(!d.startingExceptionReason.trim())e.push("Non-default starting Heat, Respect, or Team Tokens need a Package/campaign exception noted.");}return e;}
       function toggleTeamAsset(id,on){const a=state.creation.team.assetIds;if(on&&!a.includes(id))a.push(id);if(!on)state.creation.team.assetIds=a.filter(x=>x!==id);renderTeamBuilder();save(false);}
       function loadTeamPackage(i){const x=teamPackages[i],d=state.creation.team;d.package=x.name;d.security=x.attrs.security;d.labor=x.attrs.labor;d.logistics=x.attrs.logistics;d.packagePower=x.power;d.trouble=x.trouble;d.heat=x.heat||0;d.respect=0;d.tokens=0;d.startingExceptionReason=x.heat?"Printed Package starting value.":"";renderTeamBuilder();save(false);}
-      function finalizeTeamDraft(){const e=teamDraftErrors();if(e.length)return alert(e.join("\n"));const d=state.creation.team,selected=d.assetIds.map(id=>state.library.assets.find(x=>x.id===id)).filter(Boolean).map(x=>structuredClone(x));state.team={...state.team,name:d.name.trim(),concept:d.concept.trim(),hq:d.hq.trim(),package:d.package.trim(),packagePower:d.packagePower.trim(),trouble:d.trouble.trim(),problems:d.problems.trim(),security:+d.security,labor:+d.labor,logistics:+d.logistics,heat:+d.heat,respect:+d.respect,tokens:+d.tokens,assets:selected,reserve:state.team.reserve||[]};bind();renderTeam();save(false);alert("Team Creation finalized to the Team Sheet.");}
-      function renderTeamBuilder(){const el=document.getElementById("teamBuilder");if(!el)return;const d=state.creation.team,selected=d.assetIds.map(id=>state.library.assets.find(x=>x.id===id)).filter(Boolean),pts=selected.reduce((n,x)=>n+(+x.rating||0),0),errs=teamDraftErrors();rcPatchHTML(el, `<div class="builder-help"><b>The Team is the persistent campaign spine.</b> Creation uses one Attribute at 2, one at 1, one at 0, and exactly 12 Starting Asset Points. During creation each Asset costs points equal to Rating, not its Team Token purchase price.</div><div class="builder-section"><h3>1. Identity & Package</h3><div class="builder-grid"><label>Team Name<input value="${esc(d.name)}" data-draft-bind="team.name"></label><label>Concept / Kind of Show<input value="${esc(d.concept)}" data-draft-bind="team.concept"></label><label>HQ / Base<input value="${esc(d.hq)}" data-draft-bind="team.hq"></label><label>Package<input value="${esc(d.package)}" data-draft-bind="team.package"></label></div><label>Once-per-Mission Package Power<textarea rows="3" data-draft-bind="team.packagePower">${esc(d.packagePower)}</textarea></label><label>Starting Trouble<textarea rows="2" data-draft-bind="team.trouble">${esc(d.trouble)}</textarea></label><h4>Printed Packages</h4><div class="example-grid">${teamPackages.map((x,i)=>`<div class="example-card"><h4>${esc(x.name)}</h4><p>S ${x.attrs.security} · L ${x.attrs.labor} · G ${x.attrs.logistics}${x.heat?` · Heat ${x.heat}`:""}</p><p class="inline-note">${x.assets.map(esc).join(" · ")}</p><button class="btn" onclick="loadTeamPackage(${i})">Use Package Rules</button></div>`).join("")}</div><div class="builder-help warn">Package asset lists are shown as printed references. To preserve the Asset rules, create/reskin those Assets in Gear / Assets, then select the finished entries below. A Package entry that lacks a catalogue definition still needs Classification, Subcategory, Tags, Function, Use, and Vulnerability before play.</div></div><div class="builder-section"><h3>2. Team Attributes</h3><div class="builder-grid three">${["security","labor","logistics"].map(k=>`<label>${k[0].toUpperCase()+k.slice(1)}<select onchange="state.creation.team.${k}=+this.value;renderTeamBuilder();save(false)">${optionList([0,1,2],+d[k])}</select></label>`).join("")}</div><div class="derived-card">TSR = <b>${Math.floor((+d.security + +d.labor + +d.logistics)/3)}</b> · Starting pattern must be exactly <b>2 / 1 / 0</b>.</div></div><div class="builder-section"><h3>3. Starting Assets · ${pts}/12 Points</h3>${state.library.assets.length?`<div class="check-grid">${state.library.assets.map(a=>`<label><input type="checkbox" ${d.assetIds.includes(a.id)?"checked":""} onchange="toggleTeamAsset('${a.id}',this.checked)"> ${esc(a.name)} · R${a.rating} ${esc(a.classification)}/${esc(a.subcategory)} · ${a.rating} creation point${a.rating===1?"":"s"}</label>`).join("")}</div>`:`<p>No saved Assets yet.</p>`}<div class="mini-actions"><button class="btn" onclick="openCustomBuilder('asset','teamBuilder')">＋ Custom Asset…</button></div><label class="builder-help warn"><input type="checkbox" style="width:auto;min-height:0" ${d.highRankApproved?"checked":""} onchange="state.creation.team.highRankApproved=this.checked;renderTeamBuilder();save(false)"> Storyteller approved starting Assets above Rating 3.</label></div><div class="builder-section"><h3>4. Starting State & Hooks</h3><div class="builder-grid three"><label>Heat<input type="number" min="0" max="5" value="${d.heat}" onchange="state.creation.team.heat=+this.value;renderTeamBuilder();save(false)"></label><label>Respect<input type="number" min="0" max="5" value="${d.respect}" onchange="state.creation.team.respect=+this.value;renderTeamBuilder();save(false)"></label><label>Team Tokens<input type="number" min="0" value="${d.tokens}" onchange="state.creation.team.tokens=+this.value;renderTeamBuilder();save(false)"></label></div><label>Immediate Problems / Enemies / Debts / Aspirations<textarea rows="3" data-draft-bind="team.problems">${esc(d.problems)}</textarea></label><label>Reason for non-default starting resources<textarea rows="2" data-draft-bind="team.startingExceptionReason">${esc(d.startingExceptionReason)}</textarea></label></div><div class="builder-section"><h3>Validation & Finalize</h3><div class="validation">${errs.length?errs.map(x=>`<div class="err">✕ ${esc(x)}</div>`).join(""):`<div class="ok">✓ Team is legal for default creation.</div>`}</div><button class="btn" onclick="finalizeTeamDraft()" ${errs.length?"disabled":""}>FINALIZE TEAM TO SHEET</button></div>`);}
+      function finalizeTeamDraft(){const e=teamDraftErrors();if(e.length)return alert(e.join("\n"));const d=state.creation.team,selected=teamDraftSelections(d).map(x=>({...structuredClone(x.item),_instanceId:makeId(),state:x.item.state||"Fine"}));state.team={...state.team,name:d.name.trim(),concept:d.concept.trim(),hq:d.hq.trim(),package:d.package.trim(),packagePower:d.packagePower.trim(),trouble:d.trouble.trim(),problems:d.problems.trim(),security:+d.security,labor:+d.labor,logistics:+d.logistics,heat:+d.heat,respect:+d.respect,tokens:+d.tokens,assets:selected,reserve:state.team.reserve||[]};bind();renderTeam();save(false);alert("Team Creation finalized to the Team Sheet.");}
+      function renderTeamBuilder(){const el=document.getElementById("teamBuilder");if(!el)return;const d=state.creation.team,selected=teamDraftSelections(d).map(x=>x.item),pts=selected.reduce((n,x)=>n+(+x.rating||0),0),errs=teamDraftErrors();rcPatchHTML(el, `<div class="builder-help"><b>The Team is the persistent campaign spine.</b> Creation uses one Attribute at 2, one at 1, one at 0, and exactly 12 Starting Asset Points. During creation each Asset costs points equal to Rating, not its Team Token purchase price.</div><div class="builder-section"><h3>1. Identity & Package</h3><div class="builder-grid"><label>Team Name<input value="${esc(d.name)}" data-draft-bind="team.name"></label><label>Concept / Kind of Show<input value="${esc(d.concept)}" data-draft-bind="team.concept"></label><label>HQ / Base<input value="${esc(d.hq)}" data-draft-bind="team.hq"></label><label>Package<input value="${esc(d.package)}" data-draft-bind="team.package"></label></div><label>Once-per-Mission Package Power<textarea rows="3" data-draft-bind="team.packagePower">${esc(d.packagePower)}</textarea></label><label>Starting Trouble<textarea rows="2" data-draft-bind="team.trouble">${esc(d.trouble)}</textarea></label><h4>Printed Packages</h4><div class="example-grid">${teamPackages.map((x,i)=>`<div class="example-card"><h4>${esc(x.name)}</h4><p>S ${x.attrs.security} · L ${x.attrs.labor} · G ${x.attrs.logistics}${x.heat?` · Heat ${x.heat}`:""}</p><p class="inline-note">${x.assets.map(esc).join(" · ")}</p><button class="btn" onclick="loadTeamPackage(${i})">Use Package Rules</button></div>`).join("")}</div><div class="builder-help">Use the Rulebook and saved custom Asset dropdown below. A Package Asset not present in the catalogue still needs a complete rules-enforced design in Gear / Assets before play.</div></div><div class="builder-section"><h3>2. Team Attributes</h3><div class="builder-grid three">${["security","labor","logistics"].map(k=>`<label>${k[0].toUpperCase()+k.slice(1)}<select onchange="state.creation.team.${k}=+this.value;renderTeamBuilder();save(false)">${optionList([0,1,2],+d[k])}</select></label>`).join("")}</div><div class="derived-card">TSR = <b>${Math.floor((+d.security + +d.labor + +d.logistics)/3)}</b> · Starting pattern must be exactly <b>2 / 1 / 0</b>.</div></div><div class="builder-section"><h3>3. Starting Assets · ${pts}/12 Points</h3>${`<div class="rc-team-starting-picker"><label>Choose a Rulebook or Saved Custom Asset<select id="teamStartingAssetPicker" class="catalog-select rc-team-catalog" aria-label="Starting Team Asset catalogue" onchange="teamBuilderAddCatalog(this.value)">${catalogOptions("asset")}</select></label></div><div class="rc-team-starting-list">${teamDraftSelections(d).map((row,i)=>`<div class="rc-team-starting-line"><span><b>${esc(row.item.name)}</b> · R${row.item.rating} ${esc(row.item.classification)}/${esc(row.item.subcategory)} · ${row.item.rating} start point${+row.item.rating===1?"":"s"}</span><button type="button" aria-label="Remove ${esc(row.item.name)} from starting assets" onclick="teamBuilderRemoveAsset(${i})">Remove</button></div>`).join("")||"<p>No starting Assets selected yet.</p>"}</div>`}<div class="mini-actions"><button class="btn" onclick="openCustomBuilder('asset','teamBuilder')">＋ Custom Asset…</button></div><label class="builder-help warn"><input type="checkbox" style="width:auto;min-height:0" ${d.highRankApproved?"checked":""} onchange="state.creation.team.highRankApproved=this.checked;renderTeamBuilder();save(false)"> Storyteller approved starting Assets above Rating 3.</label></div><div class="builder-section"><h3>4. Starting State & Hooks</h3><div class="builder-grid three"><label>Heat<input type="number" min="0" max="5" value="${d.heat}" onchange="state.creation.team.heat=+this.value;renderTeamBuilder();save(false)"></label><label>Respect<input type="number" min="0" max="5" value="${d.respect}" onchange="state.creation.team.respect=+this.value;renderTeamBuilder();save(false)"></label><label>Team Tokens<input type="number" min="0" value="${d.tokens}" onchange="state.creation.team.tokens=+this.value;renderTeamBuilder();save(false)"></label></div><label>Immediate Problems / Enemies / Debts / Aspirations<textarea rows="3" data-draft-bind="team.problems">${esc(d.problems)}</textarea></label><label>Reason for non-default starting resources<textarea rows="2" data-draft-bind="team.startingExceptionReason">${esc(d.startingExceptionReason)}</textarea></label></div><div class="builder-section"><h3>Validation & Finalize</h3><div class="validation">${errs.length?errs.map(x=>`<div class="err">✕ ${esc(x)}</div>`).join(""):`<div class="ok">✓ Team is legal for default creation.</div>`}</div><button class="btn" onclick="finalizeTeamDraft()" ${errs.length?"disabled":""}>FINALIZE TEAM TO SHEET</button></div>`);}
 
       const signatureRiders=["Move yourself 1 Zone","Move the target 1 Zone","Disarm","Reveal a Tag","Create brief Cover","Ignore one source of Cover","Avoid minor observer attention","Prevent minor collateral damage","Create an opening for an ally","Avoid immediate social escalation","Make the specific action harder to trace"];
       const signatureExamples=[
