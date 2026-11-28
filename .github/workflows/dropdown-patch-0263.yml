@@ -20,7 +20,7 @@ jobs:
       - name: Patch shared dropdown renderer and version
         shell: bash
         run: |
-          python3 - +'PY'
+          python3 - &lt;&lt;'PY'
           from pathlib import Path
           p=Path('app/stable-ui.js')
           s=p.read_text()
@@ -96,10 +96,10 @@ jobs:
               p=Path(file); s=p.read_text(); assert s.count(old)==1; p.write_text(s.replace(old,new))
           v.write_text('0.2.6.3\n')
           p=Path('tests/team-browser.cjs'); s=p.read_text()
-          anchor='   const setup=await page.evaluate((=&gt;{'
+          anchor='   const setup=await page.evaluate(()=>{'
           assert s.count(anchor)==1
           test=r'''
-             const order=await page.evaluate(async(=&gt;{
+             const order=await page.evaluate(async()=>{
                const host=document.createElement('div');document.body.append(host);
                const markup='&lt;select&gt;&lt;option value=""&gt;Choose…&lt;/option&gt;&lt;option value="z" selected&gt;zebra&lt;/option&gt;&lt;option value="a"&gt;Apple&lt;/option&gt;&lt;option value="__custom__"&gt;＋ Custom…&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;option&gt;d20&lt;/option&gt;&lt;option&gt;d4&lt;/option&gt;&lt;option&gt;d12&lt;/option&gt;&lt;/select&gt;&lt;select&gt;&lt;optgroup label="Spiritual"&gt;&lt;option&gt;Zest&lt;/option&gt;&lt;option&gt;Empathy&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label="Mental"&gt;&lt;option&gt;Technology&lt;/option&gt;&lt;option&gt;Academics&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;';
                rcPatchHTML(host,markup);
@@ -107,7 +107,7 @@ jobs:
                const labels=s=&gt;[...s.options].map(o=&gt;o.textContent);
                const result={plain:labels(plain),chosen:plain.value,dice:labels(dice),diceChosen:dice.value,groups:[...grouped.children].map(o=&gt;o.label),grouped:labels(grouped),groupChosen:grouped.value};
                rcPatchHTML(host,markup);
-               result.stable=host.querySelector('select')===plain&amp;&amp;plain.value==='z';
+               result.stable=host.querySelector('select')===plain&&plain.value==='z';
                const dynamic=document.createElement('select');host.append(dynamic);
                dynamic.innerHTML='&lt;option value=""&gt;Choose…&lt;/option&gt;&lt;option value="z"&gt;Zulu&lt;/option&gt;&lt;option value="a"&gt;alpha&lt;/option&gt;';
                dynamic.value='z';await new Promise(resolve=&gt;setTimeout(resolve,0));
